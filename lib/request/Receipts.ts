@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { ReceiptResponse } from '../response';
 import { IdentifierTypeEnum, IdentifierForEnum } from '../enum';
 
@@ -27,7 +27,7 @@ class Receipts extends RequestBase {
   public static postReceipt(data: postData): Receipts {
     const { imp_uid } = data;
     const receipts = new Receipts();
-    receipts.url = `/receipts/${imp_uid}`;
+    receipts.url = `/receipts/${pathSegment(imp_uid)}`;
     receipts.method = 'POST';
     receipts.data = _.omit(data, 'imp_uid');
     return receipts;
@@ -36,14 +36,14 @@ class Receipts extends RequestBase {
   /* 조회 */
   public static getReceipt({ imp_uid }: ImpUidParams): Receipts {
     const receipts = new Receipts();
-    receipts.url = `/receipts/${imp_uid}`;
+    receipts.url = `/receipts/${pathSegment(imp_uid)}`;
     return receipts;
   }
 
   /* 삭제 */
   public static deleteReceipt({ imp_uid }: ImpUidParams): Receipts {
     const receipts = new Receipts();
-    receipts.url = `/receipts/${imp_uid}`;
+    receipts.url = `/receipts/${pathSegment(imp_uid)}`;
     receipts.method = 'DELETE';
     return receipts;
   }

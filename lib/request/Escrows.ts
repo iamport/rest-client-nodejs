@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { EscrowResponse } from '../response';
 import { LogisCodeEnum } from '../enum';
 
@@ -33,7 +33,7 @@ class Escrows extends RequestBase {
   public static postEscrow(data: Data): Escrows {
     const { imp_uid } = data;
     const prepare = new Escrows();
-    prepare.url = `/escrows/logis/${imp_uid}`;
+    prepare.url = `/escrows/logis/${pathSegment(imp_uid)}`;
     prepare.method = 'POST';
     prepare.data = _.omit(data, 'imp_uid');
     return prepare;
@@ -43,7 +43,7 @@ class Escrows extends RequestBase {
   public static putEscrow(data: Data): Escrows {
     const { imp_uid } = data;
     const prepare = new Escrows();
-    prepare.url = `/escrows/logis/${imp_uid}`;
+    prepare.url = `/escrows/logis/${pathSegment(imp_uid)}`;
     prepare.method = 'PUT';
     prepare.data = _.omit(data, 'imp_uid');
     return prepare;

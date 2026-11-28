@@ -1,7 +1,7 @@
 node_modules/
 example/
-/dist
 /test
+/tests
 tsconfig.json
 tslint.json
 jestconfig.json

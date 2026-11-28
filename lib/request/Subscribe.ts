@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { PaymentResponse, ScheduledResultResponse } from '../response';
 import { ScheduledStatusEnum } from '../enum';
 
@@ -139,7 +139,7 @@ class Subscribe extends RequestBase {
   /* 결제 예약 정보 조회 */
   public static getScheduled({ merchant_uid }: MerchantUidParams): Subscribe {
     const subscribe = new Subscribe();
-    subscribe.url = `/subscribe/payments/schedule/${merchant_uid}`;
+    subscribe.url = `/subscribe/payments/schedule/${pathSegment(merchant_uid)}`;
     return subscribe;
   }
 
@@ -148,7 +148,7 @@ class Subscribe extends RequestBase {
     const { customer_uid } = params;
 
     const subscribe = new Subscribe();
-    subscribe.url = `/subscribe/payments/schedule/customers/${customer_uid}`;
+    subscribe.url = `/subscribe/payments/schedule/customers/${pathSegment(customer_uid)}`;
     subscribe.params = _.omit(params, 'customer_uid');
     subscribe.responseType = 'collection';
     return subscribe;

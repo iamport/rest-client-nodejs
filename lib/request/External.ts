@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { ExternalResponse } from '../response';
 import { IdentifierTypeEnum, IdentifierForEnum } from '../enum';
 
@@ -31,7 +31,7 @@ class External extends RequestBase {
   public static postReceipt(data: postExternalData): External {
     const { merchant_uid } = data;
     const external = new External();
-    external.url = `/receipts/external/${merchant_uid}`;
+    external.url = `/receipts/external/${pathSegment(merchant_uid)}`;
     external.method = 'POST';
     external.data = _.omit(data, 'merchant_uid');
     return external;
@@ -40,14 +40,14 @@ class External extends RequestBase {
   /* 영수증 조회 */
   public static getReceipt({ merchant_uid }: MerchantUidParams): External {
     const external = new External();
-    external.url = `/receipts/external/${merchant_uid}`;
+    external.url = `/receipts/external/${pathSegment(merchant_uid)}`;
     return external;
   }
 
   /* 영수증 삭제 */
   public static deleteReceipt({ merchant_uid }: MerchantUidParams): External {
     const external = new External();
-    external.url = `/receipts/external/${merchant_uid}`;
+    external.url = `/receipts/external/${pathSegment(merchant_uid)}`;
     external.method = 'DELETE';
     return external;
   }

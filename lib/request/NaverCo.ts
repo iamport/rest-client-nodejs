@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { NaverProductOrderResponse, NaverReviewResponse } from '../response';
 import {
   DeliveryMethodEnum,
@@ -78,7 +78,7 @@ class NaverCo extends RequestBase {
     const { imp_uid, product_order_id } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/place`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/place`;
     naverco.method = 'POST';
     naverco.data = { product_order_id };
 
@@ -90,7 +90,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/ship`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/ship`;
     naverco.method = 'POST';
     naverco.data = _.omit(data, 'imp_uid');
 
@@ -102,7 +102,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/ship-exchanged`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/ship-exchanged`;
     naverco.method = 'POST';
     naverco.data = _.omit(data, 'imp_uid');
 
@@ -114,7 +114,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/request-return`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/request-return`;
     naverco.method = 'POST';
     naverco.data = _.omit(data, 'imp_uid');
 
@@ -126,7 +126,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/withhold-return`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/withhold-return`;
     naverco.method = 'POST';
     naverco.data = _.omit(data, 'imp_uid');
 
@@ -138,7 +138,7 @@ class NaverCo extends RequestBase {
     const { imp_uid, product_order_id } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/resolve-return`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/resolve-return`;
     naverco.method = 'POST';
     naverco.data = { product_order_id }
 
@@ -150,7 +150,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/reject-return`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/reject-return`;
     naverco.method = 'POST';
     naverco.data = _.omit(data, 'imp_uid');
 
@@ -162,7 +162,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = data;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/approve-return`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/approve-return`;
     naverco.method = 'POST';
     naverco.data = _.omit(data, 'imp_uid');
 
@@ -174,7 +174,7 @@ class NaverCo extends RequestBase {
     const { imp_uid } = params;
 
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/cancel`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/cancel`;
     naverco.method = 'POST';
     naverco.data = _.omit(params, 'imp_uid');
 
@@ -184,7 +184,7 @@ class NaverCo extends RequestBase {
   /* 주문번호 조회 */
   public static getProductOrderIds({ imp_uid }: ImpUidParams): NaverCo {
     const naverco = new NaverCo();
-    naverco.url = `/payments/${imp_uid}/naver/product-orders`;
+    naverco.url = `/payments/${pathSegment(imp_uid)}/naver/product-orders`;
     naverco.keepGoing = false;
 
     return naverco;
@@ -193,7 +193,7 @@ class NaverCo extends RequestBase {
   /* 주문내역 상세조회 */
   public static getOrderDetail({ product_order_id }: OrderDetailParams): NaverCo {
     const naverco = new NaverCo();
-    naverco.url = `/naver/product-orders/${product_order_id}`;
+    naverco.url = `/naver/product-orders/${pathSegment(product_order_id)}`;
     naverco.responseType = 'item';
     naverco.keepGoing = false;
 

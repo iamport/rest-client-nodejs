@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { PaycoStatusResponse } from '../response';
 import { PaycoOrderStatusEnum } from '../enum';
 
@@ -21,7 +21,7 @@ class Payco extends RequestBase {
     const { imp_uid, status } = data;
 
     const payco = new Payco();
-    payco.url = `/payco/orders/status/${imp_uid}`;
+    payco.url = `/payco/orders/status/${pathSegment(imp_uid)}`;
     payco.method = 'POST';
     payco.data = { status };
     return payco;

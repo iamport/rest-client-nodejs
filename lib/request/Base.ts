@@ -4,6 +4,14 @@ import { List, Item, Collection } from '../response';
 import { Iamport } from '../Iamport';
 import { Method, Config, AxiosResponse, Headers } from '../Interfaces';
 
+export function pathSegment(value: string): string {
+  const segment = String(value);
+  if (value == null || segment === '' || segment === '.' || segment === '..') {
+    throw new Error('Invalid path segment');
+  }
+  return encodeURIComponent(segment);
+}
+
 class RequestBase {
   public url: string;
   public method: Method = 'GET';

@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import {
   CustomerResponse,
   PaymentResponse,
@@ -59,7 +59,7 @@ class Customers extends RequestBase {
   public static postBillingKey(data: PostBillingKeyData): Customers {
     const { customer_uid } = data;
     const customers = new Customers();
-    customers.url = `/subscribe/customers/${customer_uid}`;
+    customers.url = `/subscribe/customers/${pathSegment(customer_uid)}`;
     customers.method = 'POST';
     customers.data = _.omit(data, 'customer_uid');
     return customers;
@@ -68,14 +68,14 @@ class Customers extends RequestBase {
   /* 빌링키 정보 조회 */
   public static getBillingKey({ customer_uid }: CustomerUidParams): Customers {
     const customers = new Customers();
-    customers.url = `/subscribe/customers/${customer_uid}`;
+    customers.url = `/subscribe/customers/${pathSegment(customer_uid)}`;
     return customers;
   }
 
   /* 빌링키 삭제 */
   public static deleteBillingKey({ customer_uid }: CustomerUidParams): Customers {
     const customers = new Customers();
-    customers.url = `/subscribe/customers/${customer_uid}`;
+    customers.url = `/subscribe/customers/${pathSegment(customer_uid)}`;
     customers.method = 'DELETE';
     return customers;
   }
@@ -84,7 +84,7 @@ class Customers extends RequestBase {
   public static getPayments(params: GetPaymentsParams): Customers {
     const { customer_uid, page } = params;
     const customers = new Customers();
-    customers.url = `/subscribe/customers/${customer_uid}/payments`;
+    customers.url = `/subscribe/customers/${pathSegment(customer_uid)}/payments`;
     customers.params = { page };
     customers.responseType = 'collection';
     customers.responseClass = new PaymentResponse();
@@ -95,7 +95,7 @@ class Customers extends RequestBase {
   public static getScheduleds(params: GetScheduledsParams): Customers {
     const { customer_uid } = params;
     const customers = new Customers();
-    customers.url = `/subscribe/customers/${customer_uid}/schedules`;
+    customers.url = `/subscribe/customers/${pathSegment(customer_uid)}/schedules`;
     customers.params = _.omit(params, 'customer_uid');
     customers.responseType = 'collection';
     customers.responseClass = new ScheduledResultResponse();

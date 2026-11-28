@@ -1,4 +1,4 @@
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { PaymentResponse, VbankHolderResponse } from '../response';
 import { SettleVbankCodeEnum, BankCodeEnum } from '../enum';
 
@@ -50,7 +50,7 @@ class Vbanks extends RequestBase {
   /* 가상계좌 삭제 */
   public static delete({ imp_uid }: ImpUidParams): Vbanks {
     const vbanks = new Vbanks();
-    vbanks.url = `/vbanks/${imp_uid}`;
+    vbanks.url = `/vbanks/${pathSegment(imp_uid)}`;
     vbanks.method = 'DELETE';
     return vbanks;
   }
@@ -59,7 +59,7 @@ class Vbanks extends RequestBase {
   public static put(data: PutData): Vbanks {
     const vbanks = new Vbanks();
     const { imp_uid, amount, vbank_due } = data;
-    vbanks.url = `/vbanks/${imp_uid}`;
+    vbanks.url = `/vbanks/${pathSegment(imp_uid)}`;
     vbanks.method = 'PUT';
     vbanks.data = { amount, vbank_due };
     return vbanks;

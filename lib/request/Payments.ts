@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { PaymentResponse, PaymentAmountResponse } from '../response';
 import { StatusEnum, SortingEnum } from '../enum';
 
@@ -39,6 +39,10 @@ interface CancelData {
   refund_account: string,
 };
 
+function optionalStatusSuffix(status: string): string {
+  return status == null || status === '' ? '' : '/' + pathSegment(status);
+}
+
 /* 일반결제 */
 class Payments extends RequestBase {
   constructor() {
@@ -62,7 +66,7 @@ class Payments extends RequestBase {
     const { merchant_uid, status, page, sorting } = params;
 
     const payments = new Payments();
-    payments.url = `/payments/findAll/${merchant_uid}/${status}`;
+    payments.url = `/payments/findAll/${pathSegment(merchant_uid)}${optionalStatusSuffix(status)}`;
     payments.params = { page, sorting };
     payments.responseType = 'collection';
     return payments;
@@ -73,7 +77,7 @@ class Payments extends RequestBase {
     const { status } = params;
 
     const payments = new Payments();
-    payments.url = `/payments/status/${status}`;
+    payments.url = `/payments/status/${pathSegment(status)}`;
     payments.params = _.omit(params, 'status');
     payments.responseType = 'collection';
     return payments;
@@ -82,7 +86,7 @@ class Payments extends RequestBase {
   /* 결제정보 조회 > 아임포트 번호 */
   public static getByImpUid({ imp_uid }: ImpUidParams, headers?: Headers): Payments {
     const payments = new Payments();
-    payments.url = `/payments/${imp_uid}`;
+    payments.url = `/payments/${pathSegment(imp_uid)}`;
     if (headers && typeof headers === 'object' && !Array.isArray(headers) && Object.keys(headers).length !== 0) {
       // 티어 결제 건 조회 용도
       payments.headers = { ...headers };
@@ -95,7 +99,7 @@ class Payments extends RequestBase {
     const { merchant_uid, status, sorting } = params;
 
     const payments = new Payments();
-    payments.url = `/payments/find/${merchant_uid}/${status}`;
+    payments.url = `/payments/find/${pathSegment(merchant_uid)}${optionalStatusSuffix(status)}`;
     payments.params = { sorting };
     return payments;
   }
@@ -103,7 +107,7 @@ class Payments extends RequestBase {
   /* 결제금액 조회 > 아임포트 번호 */
   public static getAmountByImpUid({ imp_uid }: ImpUidParams): Payments {
     const payments = new Payments();
-    payments.url = `/payments/${imp_uid}/balance`;
+    payments.url = `/payments/${pathSegment(imp_uid)}/balance`;
     payments.responseClass = new PaymentAmountResponse();
     return payments;
   }

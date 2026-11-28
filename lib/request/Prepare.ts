@@ -1,4 +1,4 @@
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { PrepareResponse } from '../response';
 
 interface PostData {
@@ -29,7 +29,7 @@ class Prepare extends RequestBase {
   /* 결제 예정 금액 조회 */
   public static getAmount({ merchant_uid }: getParams): Prepare {
     const prepare = new Prepare();
-    prepare.url = `/payments/prepare/${merchant_uid}`;
+    prepare.url = `/payments/prepare/${pathSegment(merchant_uid)}`;
     return prepare;
   }
 }

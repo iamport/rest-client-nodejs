@@ -1,4 +1,4 @@
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { BankCodeResponse } from '../response';
 import { BankCodeEnum } from '../enum';
 
@@ -25,7 +25,7 @@ class Banks extends RequestBase {
   /* 특정 은행 정보 조회 */
   public static getBank({ code }: getBankParams): Banks {
     const banks = new Banks();
-    banks.url = `/banks/${code}`;
+    banks.url = `/banks/${pathSegment(code)}`;
     return banks;
   }
 }

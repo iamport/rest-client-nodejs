@@ -1,4 +1,4 @@
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { CertificationResponse } from '../response';
 
 import { ImpUidParams } from '../Interfaces';
@@ -14,14 +14,14 @@ class Certifications extends RequestBase {
   /* 휴대폰 본인인증 정보 조회 */
   public static getCertification({ imp_uid }: ImpUidParams): Certifications {
     const certifications = new Certifications();
-    certifications.url = `/certifications/${imp_uid}`;
+    certifications.url = `/certifications/${pathSegment(imp_uid)}`;
     return certifications;
   }
 
   /* 휴대폰 본인인증 정보 삭제 */
   public static deleteCertification({ imp_uid }: ImpUidParams): Certifications {
     const certifications = new Certifications();
-    certifications.url = `/certifications/${imp_uid}`;
+    certifications.url = `/certifications/${pathSegment(imp_uid)}`;
     certifications.method = 'DELETE';
     return certifications;
   }

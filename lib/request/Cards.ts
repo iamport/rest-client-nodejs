@@ -1,4 +1,4 @@
-import RequestBase from './Base';
+import RequestBase, { pathSegment } from './Base';
 import { CardCodeResponse } from '../response';
 import { CardCodeEnum } from '../enum';
 
@@ -25,7 +25,7 @@ class Cards extends RequestBase {
   /* 특정 카드사 정보 조회 */
   public static getCard({ code }: getCardParams): Cards {
     const cards = new Cards();
-    cards.url = `/cards/${code}`;
+    cards.url = `/cards/${pathSegment(code)}`;
     return cards;
   }
 }
